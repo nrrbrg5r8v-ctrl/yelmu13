@@ -1,0 +1,1484 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>МАҚАЛ-МӘТЕЛ — ТАМАДА ЛУЧШИЙ (LED Экран)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --gold-1: #fff3c4;
+      --gold-2: #e6b84c;
+      --gold-3: #a87416;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', sans-serif;
+      color: #fef3c7;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at 18% 22%, rgba(16, 82, 138, 0.48) 0%, transparent 52%),
+        radial-gradient(circle at 82% 78%, rgba(11, 114, 84, 0.5) 0%, transparent 56%),
+        linear-gradient(125deg, #06152c 0%, #0a2a47 38%, #06392c 72%, #04211b 100%);
+    }
+
+    /* Subtle background branding: ТАМАДА ЛУЧШИЙ */
+    .watermark-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.055;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 3rem;
+      align-items: center;
+      justify-items: center;
+      transform: rotate(-16deg) scale(1.2);
+      font-family: 'Playfair Display', Georgia, serif;
+      font-weight: 900;
+      font-size: clamp(1.5rem, 3.2vw, 3rem);
+      letter-spacing: 0.18em;
+      color: #f3cb69;
+      user-select: none;
+    }
+
+    .ornament-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.12;
+      background-image:
+        radial-gradient(circle at 50% 50%, rgba(230, 184, 76, 0.35) 1px, transparent 1px),
+        linear-gradient(45deg, transparent 48%, rgba(230, 184, 76, 0.24) 50%, transparent 52%),
+        linear-gradient(-45deg, transparent 48%, rgba(230, 184, 76, 0.24) 50%, transparent 52%);
+      background-size: 64px 64px, 64px 64px, 64px 64px;
+      z-index: 0;
+    }
+
+    .gold-text {
+      font-family: 'Playfair Display', Georgia, serif;
+      background: linear-gradient(180deg, #fff6cc 0%, #f1c85a 45%, #c28a24 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.65));
+    }
+
+    .gold-panel {
+      background: linear-gradient(145deg, rgba(8, 30, 58, 0.92), rgba(7, 46, 36, 0.9));
+      border: 2px solid #d4a33d;
+      box-shadow:
+        0 0 0 1px rgba(255, 232, 163, 0.32) inset,
+        0 10px 28px rgba(0, 0, 0, 0.5),
+        0 0 22px rgba(212, 163, 61, 0.18);
+    }
+
+    .guest-card {
+      background: linear-gradient(160deg, rgba(8, 34, 62, 0.9) 0%, rgba(7, 50, 39, 0.88) 100%);
+      border: 1.8px solid rgba(226, 179, 73, 0.85);
+      box-shadow:
+        0 0 0 1px rgba(255, 239, 179, 0.2) inset,
+        0 6px 18px rgba(0, 0, 0, 0.42);
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .guest-card:hover {
+      transform: translateY(-3px);
+      border-color: #ffe394;
+      box-shadow:
+        0 0 0 1px rgba(255, 240, 180, 0.45) inset,
+        0 10px 24px rgba(0, 0, 0, 0.55),
+        0 0 18px rgba(241, 200, 90, 0.26);
+    }
+
+    .gold-btn {
+      background: linear-gradient(180deg, #fae29c 0%, #d9a236 55%, #a87416 100%);
+      color: #161005;
+      border: 1px solid #fff1bf;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+      transition: transform 0.14s ease, filter 0.14s ease;
+    }
+    .gold-btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    .gold-btn:active { transform: translateY(1px); }
+
+    @keyframes pulseRed {
+      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 6px rgba(239, 68, 68, 0.65)); }
+      50% { transform: scale(1.06); filter: drop-shadow(0 0 18px rgba(239, 68, 68, 0.95)); }
+    }
+    .timer-urgent {
+      color: #ff6b6b !important;
+      animation: pulseRed 0.9s infinite;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.93) translateY(10px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-pop {
+      animation: popIn 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* CSS Fallback Fullscreen for sandboxed iframes */
+    body.fake-fullscreen {
+      position: fixed !important;
+      inset: 0 !important;
+      width: 100vw !important;
+      height: 100vh !important;
+      z-index: 9999 !important;
+      overflow-y: auto !important;
+    }
+
+    .host-highlight {
+      color: #fde047;
+      font-weight: 800;
+      text-shadow: 0 0 8px rgba(253, 224, 71, 0.45);
+    }
+
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 45;
+    }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: rgba(6, 21, 44, 0.7); }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #e6b84c, #9c6e17);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="flex flex-col min-h-screen select-none">
+
+  <!-- Subtle background branding -->
+  <div class="watermark-layer" aria-hidden="true">
+    <span>ТАМАДА ЛУЧШИЙ</span><span>ТАМАДА ЛУЧШИЙ</span><span>ТАМАДА ЛУЧШИЙ</span>
+    <span>ТАМАДА ЛУЧШИЙ</span><span>ТАМАДА ЛУЧШИЙ</span><span>ТАМАДА ЛУЧШИЙ</span>
+    <span>ТАМАДА ЛУЧШИЙ</span><span>ТАМАДА ЛУЧШИЙ</span><span>ТАМАДА ЛУЧШИЙ</span>
+  </div>
+  <div class="ornament-bg" aria-hidden="true"></div>
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- АСАБА ПУЛЬТІ (Host Control Panel) -->
+  <div id="hostPanel" class="relative z-30 w-full bg-slate-950/92 border-b border-amber-500/50 backdrop-blur-md px-3 py-2">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-300 font-bold border border-amber-400/40">
+          🎛 АСАБА ПУЛЬТІ
+        </span>
+        <label class="flex items-center gap-1.5 text-amber-100/90">
+          <span class="hidden md:inline">Той иесі:</span>
+          <input
+            id="hostNameInput"
+            type="text"
+            value="Айдар"
+            maxlength="20"
+            class="w-28 sm:w-32 px-2.5 py-1 rounded-lg bg-slate-900 border border-amber-500/60 text-amber-200 font-semibold focus:outline-none focus:ring-2 focus:ring-amber-400"
+          />
+        </label>
+        <label class="flex items-center gap-1.5 text-amber-100/90">
+          <span class="hidden md:inline">Таймер (сек):</span>
+          <input
+            id="timerDurationInput"
+            type="number"
+            value="45"
+            min="5"
+            max="600"
+            class="w-16 px-2 py-1 rounded-lg bg-slate-900 border border-amber-500/60 text-amber-200 font-semibold text-center focus:outline-none focus:ring-2 focus:ring-amber-400"
+          />
+        </label>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+        <button type="button" id="startBtn" class="gold-btn px-3 py-1.5 rounded-lg font-bold cursor-pointer">
+          ▶ СТАРТ
+        </button>
+        <button type="button" id="pauseBtn" class="px-3 py-1.5 rounded-lg font-semibold bg-slate-800 hover:bg-slate-700 border border-amber-500/50 text-amber-200 cursor-pointer">
+          ⏸ ПАУЗА
+        </button>
+        <button type="button" id="resetBtn" class="px-3 py-1.5 rounded-lg font-semibold bg-slate-800 hover:bg-slate-700 border border-amber-500/50 text-amber-200 cursor-pointer">
+          ↺ ҚАЙТА БАСТАУ
+        </button>
+        <button type="button" id="showTop3Btn" class="px-3 py-1.5 rounded-lg font-semibold bg-emerald-900/90 hover:bg-emerald-800 border border-amber-400/60 text-amber-200 cursor-pointer">
+          🏆 ТОП-3 шығару
+        </button>
+        <button type="button" id="toggleBotsBtn" class="px-3 py-1.5 rounded-lg font-semibold bg-rose-900/85 hover:bg-rose-800 border border-amber-400/50 text-amber-100 cursor-pointer">
+          🤖 Боттарды алып тастау
+        </button>
+        <button type="button" id="openQrModalBtn" class="px-3 py-1.5 rounded-lg font-semibold bg-amber-900/80 hover:bg-amber-800 border border-amber-400/60 text-amber-100 cursor-pointer">
+          📱 QR КОД
+        </button>
+        <button type="button" id="panelFullscreenBtn" class="px-3 py-1.5 rounded-lg font-semibold bg-indigo-950/90 hover:bg-indigo-900 border border-amber-400/50 text-amber-100 cursor-pointer">
+          ⛶ НА ВЕСЬ ЭКРАН
+        </button>
+        <button type="button" id="openGuestModalBtn" class="px-3 py-1.5 rounded-lg font-bold bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white border border-amber-300/70 cursor-pointer">
+          ✍️ Қонақ формасы
+        </button>
+        <button type="button" id="hideHostPanelBtn" title="Пультті жасыру" class="px-2.5 py-1.5 rounded-lg bg-slate-800/80 hover:bg-red-900/70 border border-amber-500/30 text-amber-200 cursor-pointer">
+          ✕
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating reopen button for Host Panel -->
+  <button
+    type="button"
+    id="showHostPanelFab"
+    class="hidden fixed bottom-4 right-4 z-30 px-3.5 py-2 rounded-full gold-panel text-amber-200 font-bold text-xs shadow-xl hover:scale-105 transition cursor-pointer"
+  >
+    🎛 Пультті ашу
+  </button>
+
+  <!-- MAIN LED SCREEN -->
+  <div class="relative z-10 flex-1 flex flex-col max-w-[1440px] w-full mx-auto px-3 sm:px-6 pt-3 pb-6">
+
+    <!-- HEADER -->
+    <header class="grid grid-cols-1 md:grid-cols-12 items-center gap-3 mb-4 sm:mb-5">
+      <!-- Left: Fullscreen -->
+      <div class="md:col-span-3 flex items-center justify-center md:justify-start gap-2">
+        <button
+          type="button"
+          id="fullscreenBtn"
+          class="gold-panel px-4 py-2.5 rounded-xl flex items-center gap-2 text-amber-200 font-bold tracking-wide text-sm hover:brightness-110 active:scale-95 transition cursor-pointer"
+        >
+          <svg class="w-5 h-5 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/>
+          </svg>
+          <span id="fsText">НА ВЕСЬ ЭКРАН</span>
+        </button>
+      </div>
+
+      <!-- Center: Title -->
+      <div class="md:col-span-6 flex flex-col items-center text-center">
+        <div class="gold-panel px-6 sm:px-10 py-2 sm:py-3 rounded-2xl border-2">
+          <h1 class="gold-text text-3xl sm:text-5xl font-black tracking-wider leading-tight">
+            МАҚАЛ-МӘТЕЛ
+          </h1>
+          <div class="mt-1 inline-flex items-center gap-2 px-4 py-0.5 rounded-full bg-gradient-to-r from-amber-700/80 via-amber-500/90 to-amber-700/80 border border-amber-200/80 shadow">
+            <span class="text-slate-950 font-extrabold text-xs sm:text-sm tracking-widest">
+              ★ ТАМАДА ЛУЧШИЙ ★
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Timer + QR Modal button + Lobby QR hide toggle -->
+      <div class="md:col-span-3 flex items-center justify-center md:justify-end gap-2.5">
+        <div class="gold-panel px-4 py-2 rounded-2xl text-center min-w-[114px]">
+          <div class="text-[10px] uppercase tracking-widest text-amber-300/80 font-semibold">УАҚЫТ</div>
+          <div id="timerDisplay" class="text-2xl sm:text-4xl font-extrabold font-mono text-amber-200 leading-none mt-0.5">
+            00:45
+          </div>
+        </div>
+
+        <button
+          type="button"
+          id="headerQrBtn"
+          class="gold-btn px-3.5 py-2.5 rounded-xl font-black text-xs sm:text-sm flex items-center gap-1.5 cursor-pointer"
+        >
+          <span>📱</span>
+          <span>QR КОД</span>
+        </button>
+
+        <button
+          type="button"
+          id="toggleLobbyQrBtn"
+          title="Лоббидегі QR слотын көрсету/жасыру"
+          class="px-2.5 py-2.5 rounded-xl bg-slate-900/80 hover:bg-slate-800 border border-amber-400/50 text-amber-200 text-xs font-bold cursor-pointer"
+        >
+          👁
+        </button>
+      </div>
+    </header>
+
+    <!-- STATUS BAR -->
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-3 px-1 text-xs sm:text-sm text-amber-200/90">
+      <div class="flex items-center gap-2">
+        <span id="statusDot" class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+        <span id="statusText" class="font-semibold">
+          Дайындық — мақалға «<span class="host-highlight" id="statusHostName">Айдар</span>» атын қосып жіберіңіз!
+        </span>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <span id="lobbyQrBadge" class="px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/50 text-amber-200 font-semibold">
+          Бөлме: <strong id="roomCodeLabel">TOY-2026</strong>
+        </span>
+        <div class="px-3 py-1 rounded-full bg-slate-900/65 border border-amber-500/40 font-semibold">
+          Боттар: <span id="botCount" class="text-sky-300 font-bold">0</span>
+        </div>
+        <div class="px-3 py-1 rounded-full bg-slate-900/65 border border-amber-500/40 font-semibold">
+          Қатысушылар: <span id="guestCount" class="text-amber-300 font-bold">0</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIEW 1: ALL GUESTS + LARGE LED QR SLOT -->
+    <main id="lobbyView" class="flex-1 flex flex-col gap-4">
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-4 items-start">
+        <div id="lobbyCardsCol" class="xl:col-span-9 flex flex-col">
+          <div id="guestsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4"></div>
+
+          <div id="emptyState" class="hidden flex-1 flex flex-col items-center justify-center py-16 text-center gold-panel rounded-3xl">
+            <div class="text-5xl mb-3">🎤</div>
+            <h2 class="text-xl sm:text-2xl font-bold text-amber-200">Әзірге қатысушылар жоқ</h2>
+            <p class="text-amber-100/75 mt-1 max-w-md text-sm">
+              «QR КОД» батырмасын басып қосылыңыз немесе «Боттарды қосу» арқылы демо тізімді жүктеңіз.
+            </p>
+          </div>
+        </div>
+
+        <aside id="lobbyQrSlot" class="xl:col-span-3 gold-panel rounded-3xl p-4 flex flex-col items-center gap-3 sticky top-3">
+          <div class="w-full flex items-center justify-between">
+            <span class="text-xs font-extrabold tracking-widest text-amber-300 uppercase">📱 QR ҚОСЫЛУ</span>
+            <button
+              type="button"
+              id="expandQrFromSlotBtn"
+              class="text-[11px] font-bold px-2 py-0.5 rounded bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/50 text-amber-200 cursor-pointer"
+            >
+              Үлкейту
+            </button>
+          </div>
+          <div class="bg-white p-3.5 rounded-2xl border-4 border-amber-400 shadow-2xl w-full max-w-[260px] aspect-square flex items-center justify-center">
+            <canvas id="lobbyQrCanvas" width="320" height="320" class="w-full h-full block"></canvas>
+          </div>
+          <div class="text-center text-xs text-amber-100/90 font-semibold">
+            Камераны бағыттап, ойынға кіріңіз
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <!-- VIEW 2: TOP-3 PODIUM -->
+    <section id="top3View" class="hidden flex-1 flex flex-col justify-between gap-5 animate-pop">
+      <div class="text-center">
+        <span class="inline-block px-5 py-1.5 rounded-full bg-amber-500/20 border border-amber-400/60 text-amber-300 font-extrabold tracking-widest text-xs sm:text-sm uppercase">
+          🎉 Қорытынды — Ең қызық 3 мақал 🎉
+        </span>
+      </div>
+
+      <div id="podiumContainer" class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 items-end max-w-5xl w-full mx-auto"></div>
+
+      <div class="gold-panel rounded-2xl p-3 sm:p-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+          <h3 class="text-xs sm:text-sm font-bold text-amber-300 uppercase tracking-wider">Басқа қатысушылар</h3>
+          <button type="button" id="backToLobbyBtn" class="gold-btn px-4 py-1.5 rounded-xl text-xs sm:text-sm font-bold cursor-pointer">
+            ← Тізімге оралу
+          </button>
+        </div>
+        <div id="otherGuestsStrip" class="flex gap-2.5 overflow-x-auto pb-1"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- DEDICATED QR-ONLY MODAL -->
+  <div id="qrModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-md p-4">
+    <div id="qrModalCard" class="gold-panel rounded-3xl p-6 sm:p-8 flex flex-col items-center gap-5 max-w-xl w-full relative animate-pop border-2 border-amber-300">
+      <div class="w-full flex items-center justify-between gap-3">
+        <span class="text-sm sm:text-base font-black tracking-wider text-amber-300 uppercase">
+          📱 QR КОД — ТАМАДА ЛУЧШИЙ
+        </span>
+        <button
+          type="button"
+          id="closeQrModalBtn"
+          class="px-4 py-1.5 rounded-xl bg-slate-900/90 hover:bg-red-900/80 border border-amber-400/60 text-amber-100 font-bold text-sm cursor-pointer"
+        >
+          ✕ Жабу
+        </button>
+      </div>
+      <div class="bg-white p-6 sm:p-7 rounded-3xl border-4 border-amber-400 shadow-2xl w-full max-w-[460px] aspect-square flex items-center justify-center">
+        <canvas id="qrCanvas" width="460" height="460" class="block w-full h-full"></canvas>
+      </div>
+      <div class="text-xs font-mono text-amber-200/85 text-center">Бөлме: <span id="qrRoomCode">TOY-2026</span></div>
+      <div class="w-full flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+        <input
+          id="joinUrlInput"
+          type="url"
+          placeholder="https://your-site.com/join"
+          class="flex-1 px-3 py-2 rounded-xl bg-slate-950/85 border border-amber-500/60 text-amber-100 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-amber-400"
+        />
+        <button
+          type="button"
+          id="copyJoinUrlBtn"
+          class="gold-btn px-3.5 py-2 rounded-xl text-xs font-bold shrink-0 cursor-pointer"
+        >
+          📋 Сілтемені көшіру
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- GUEST SUBMISSION MODAL -->
+  <div id="guestModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-3">
+    <div class="gold-panel w-full max-w-md rounded-3xl p-5 sm:p-6 relative animate-pop border-2 border-amber-400">
+      <button
+        type="button"
+        id="closeGuestModalBtn"
+        class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-slate-900/80 border border-amber-400/50 text-amber-200 hover:bg-red-900/80 flex items-center justify-center font-bold cursor-pointer"
+      >
+        ✕
+      </button>
+
+      <div class="text-center mb-4">
+        <div class="text-xs font-bold tracking-widest text-amber-400 uppercase">📱 Қонақ формасы</div>
+        <h2 class="gold-text text-2xl font-black mt-0.5">Мақал-мәтел жіберу</h2>
+        <p class="text-xs text-amber-100/75 mt-1">
+          Той иесінің аты: <span class="host-highlight" id="modalHostName">Айдар</span>
+        </p>
+      </div>
+
+      <form id="guestForm" class="space-y-3.5">
+        <div>
+          <label class="block text-xs font-bold text-amber-200 mb-1">Аты-жөніңіз</label>
+          <input
+            id="guestNameInput"
+            type="text"
+            required
+            maxlength="24"
+            placeholder="Мысалы: Арман"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/75 border border-amber-500/60 text-amber-100 placeholder-amber-200/35 focus:outline-none focus:ring-2 focus:ring-amber-400"
+          />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-amber-200 mb-1">Фото немесе аватар</label>
+          <div class="flex items-center gap-3">
+            <div id="photoPreview" class="w-12 h-12 rounded-full border-2 border-amber-400 bg-slate-900 flex items-center justify-center overflow-hidden text-amber-300 font-bold text-lg shrink-0">
+              🤵
+            </div>
+            <label class="flex-1 cursor-pointer">
+              <div class="px-3.5 py-2 rounded-xl bg-emerald-950/80 hover:bg-emerald-900 border border-dashed border-amber-400/70 text-center text-xs font-semibold text-amber-200 transition">
+                📷 Фото жүктеу
+              </div>
+              <input id="guestPhotoInput" type="file" accept="image/*" class="hidden" />
+            </label>
+          </div>
+          <div class="flex items-center gap-1.5 mt-2">
+            <span class="text-[11px] text-amber-200/70">Аватар:</span>
+            <button type="button" data-avatar="🤵" class="avatar-preset px-2 py-0.5 rounded-lg bg-slate-900 border border-amber-500/40 text-sm cursor-pointer">🤵</button>
+            <button type="button" data-avatar="👰" class="avatar-preset px-2 py-0.5 rounded-lg bg-slate-900 border border-amber-500/40 text-sm cursor-pointer">👰</button>
+            <button type="button" data-avatar="🧓" class="avatar-preset px-2 py-0.5 rounded-lg bg-slate-900 border border-amber-500/40 text-sm cursor-pointer">🧓</button>
+            <button type="button" data-avatar="🎉" class="avatar-preset px-2 py-0.5 rounded-lg bg-slate-900 border border-amber-500/40 text-sm cursor-pointer">🎉</button>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-amber-200 mb-1">Той иесінің аты қай жерде?</label>
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" data-pos="start" class="pos-btn px-2 py-2 rounded-xl text-xs font-bold border border-amber-400 bg-amber-500/25 text-amber-100 cursor-pointer">Басы</button>
+            <button type="button" data-pos="middle" class="pos-btn px-2 py-2 rounded-xl text-xs font-bold border border-amber-500/40 bg-slate-900/60 text-amber-200/80 cursor-pointer">Ортасы</button>
+            <button type="button" data-pos="end" class="pos-btn px-2 py-2 rounded-xl text-xs font-bold border border-amber-500/40 bg-slate-900/60 text-amber-200/80 cursor-pointer">Соңы</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <label class="text-xs font-bold text-amber-200">Мақал-мәтел</label>
+            <button type="button" id="insertHostBtn" class="text-[11px] font-bold text-amber-300 hover:underline cursor-pointer">
+              + Атын қосу
+            </button>
+          </div>
+          <textarea
+            id="guestProverbInput"
+            rows="3"
+            required
+            maxlength="120"
+            placeholder="Мысалы: Айдар келсе — құт келер"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/75 border border-amber-500/60 text-amber-100 placeholder-amber-200/35 focus:outline-none focus:ring-2 focus:ring-amber-400 resize-none"
+          ></textarea>
+        </div>
+
+        <button type="submit" class="gold-btn w-full py-3 rounded-xl font-black text-base tracking-wide cursor-pointer">
+          ЭКРАНҒА ЖІБЕРУ 🚀
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- NON-BLOCKING TOAST -->
+  <div
+    id="toastBox"
+    class="hidden fixed top-5 left-1/2 -translate-x-1/2 z-[60] px-5 py-2.5 rounded-full gold-panel text-amber-100 font-bold text-sm shadow-2xl"
+  ></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const STORAGE_KEY = "makal_matel_led_v3";
+      const ROOM_CODE = "TOY-2026";
+
+      let hostName = "Айдар";
+      let defaultDuration = 45;
+      let timeLeft = 45;
+      let isRunning = false;
+      let isFinished = false;
+      let showLobbyQrBadge = true;
+      let botsEnabled = true;
+      let timerInterval = null;
+
+      let selectedPos = "start";
+      let selectedAvatar = "🤵";
+      let uploadedPhotoDataUrl = "";
+      let guests = [];
+
+      function buildBots(name) {
+        const h = (name || "Айдар").trim() || "Айдар";
+        return [
+          { id: "bot-1", name: "Динара", avatar: "👰", photo: "", isBot: true, votes: 98, proverb: `${h} келсе — тойдың берекесі кірер.` },
+          { id: "bot-2", name: "Марат", avatar: "🤵", photo: "", isBot: true, votes: 91, proverb: `Жақсы сөз — ${h} — жарым ырыс.` },
+          { id: "bot-3", name: "Алия", avatar: "🎉", photo: "", isBot: true, votes: 86, proverb: `Қонақ келсе — ${h} бар жерде құт келер.` },
+          { id: "bot-4", name: "Бауыржан", avatar: "🧓", photo: "", isBot: true, votes: 74, proverb: `${h} айтқан сөз — алтын қазық.` },
+          { id: "bot-5", name: "Сауле", avatar: "👰", photo: "", isBot: true, votes: 69, proverb: `${h} ағаның ақылы — асқар тау.` },
+          { id: "bot-6", name: "Әділ", avatar: "🤵", photo: "", isBot: true, votes: 63, proverb: `Бірлік бар жерде — ${h} бар.` },
+          { id: "bot-7", name: "Гүлназ", avatar: "🎉", photo: "", isBot: true, votes: 58, proverb: `${h} жүрген жер — думан мен күлкі.` },
+          { id: "bot-8", name: "Тимур", avatar: "🤵", photo: "", isBot: true, votes: 52, proverb: `Ұяда не көрсең, ${h} соны ілер.` }
+        ];
+      }
+
+      // DOM refs
+      const hostPanel = document.getElementById("hostPanel");
+      const showHostPanelFab = document.getElementById("showHostPanelFab");
+      const hostNameInput = document.getElementById("hostNameInput");
+      const timerDurationInput = document.getElementById("timerDurationInput");
+      const timerDisplay = document.getElementById("timerDisplay");
+      const statusDot = document.getElementById("statusDot");
+      const statusText = document.getElementById("statusText");
+      const statusHostName = document.getElementById("statusHostName");
+      const modalHostName = document.getElementById("modalHostName");
+      const lobbyQrBadge = document.getElementById("lobbyQrBadge");
+      const lobbyQrSlot = document.getElementById("lobbyQrSlot");
+      const lobbyCardsCol = document.getElementById("lobbyCardsCol");
+      const lobbyQrCanvas = document.getElementById("lobbyQrCanvas");
+      const roomCodeLabel = document.getElementById("roomCodeLabel");
+      const botCountEl = document.getElementById("botCount");
+      const guestCountEl = document.getElementById("guestCount");
+      const toggleBotsBtn = document.getElementById("toggleBotsBtn");
+      const guestsGrid = document.getElementById("guestsGrid");
+      const emptyState = document.getElementById("emptyState");
+      const lobbyView = document.getElementById("lobbyView");
+      const top3View = document.getElementById("top3View");
+      const podiumContainer = document.getElementById("podiumContainer");
+      const otherGuestsStrip = document.getElementById("otherGuestsStrip");
+      const fsText = document.getElementById("fsText");
+      const qrModal = document.getElementById("qrModal");
+      const qrModalCard = document.getElementById("qrModalCard");
+      const qrCanvas = document.getElementById("qrCanvas");
+      const qrRoomCode = document.getElementById("qrRoomCode");
+      const joinUrlInput = document.getElementById("joinUrlInput");
+      const copyJoinUrlBtn = document.getElementById("copyJoinUrlBtn");
+      const guestModal = document.getElementById("guestModal");
+      const guestForm = document.getElementById("guestForm");
+      const toastBox = document.getElementById("toastBox");
+
+      const JOIN_URL_STORAGE_KEY = "makal_matel_join_url_v1";
+      let customJoinBaseUrl = "";
+
+      let toastTimer = null;
+      function showToast(msg) {
+        toastBox.textContent = msg;
+        toastBox.classList.remove("hidden");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastBox.classList.add("hidden"), 2600);
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function highlightHost(proverb, name) {
+        const safeProverb = escapeHtml(proverb);
+        const cleanName = (name || "Айдар").trim();
+        if (!cleanName) return safeProverb;
+        const escaped = cleanName.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        const re = new RegExp(`(${escaped})`, "gi");
+        return safeProverb.replace(re, `<span class="host-highlight">$1</span>`);
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            hostName,
+            defaultDuration,
+            timeLeft,
+            isFinished,
+            showLobbyQrBadge,
+            botsEnabled,
+            guests
+          }));
+        } catch (_e) {
+          // Ignore sandbox/quota errors
+        }
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) {
+            guests = buildBots(hostName);
+            return;
+          }
+          const data = JSON.parse(raw);
+          if (typeof data.hostName === "string" && data.hostName.trim()) hostName = data.hostName.trim();
+          if (typeof data.defaultDuration === "number" && data.defaultDuration >= 5) defaultDuration = data.defaultDuration;
+          if (typeof data.timeLeft === "number" && data.timeLeft >= 0) timeLeft = data.timeLeft;
+          if (typeof data.isFinished === "boolean") isFinished = data.isFinished;
+          if (typeof data.showLobbyQrBadge === "boolean") showLobbyQrBadge = data.showLobbyQrBadge;
+          if (typeof data.botsEnabled === "boolean") botsEnabled = data.botsEnabled;
+          if (Array.isArray(data.guests)) guests = data.guests;
+          if (botsEnabled && !guests.some(g => g.isBot)) {
+            guests = [...buildBots(hostName), ...guests];
+          }
+        } catch (_e) {
+          guests = buildBots(hostName);
+        }
+      }
+
+      function formatTime(sec) {
+        const s = Math.max(0, Math.floor(sec));
+        const m = String(Math.floor(s / 60)).padStart(2, "0");
+        const r = String(s % 60).padStart(2, "0");
+        return `${m}:${r}`;
+      }
+
+      function updateTimerUI() {
+        timerDisplay.textContent = formatTime(timeLeft);
+        timerDisplay.classList.toggle("timer-urgent", isRunning && timeLeft <= 10 && timeLeft > 0);
+      }
+
+      function updateStatusUI() {
+        statusHostName.textContent = hostName;
+        modalHostName.textContent = hostName;
+        hostNameInput.value = hostName;
+        timerDurationInput.value = defaultDuration;
+        roomCodeLabel.textContent = ROOM_CODE;
+        lobbyQrBadge.classList.toggle("hidden", !showLobbyQrBadge);
+        lobbyQrSlot.classList.toggle("hidden", !showLobbyQrBadge);
+        lobbyCardsCol.className = showLobbyQrBadge ? "xl:col-span-9 flex flex-col" : "xl:col-span-12 flex flex-col";
+        if (showLobbyQrBadge) {
+          drawQrMatrix(lobbyQrCanvas, getJoinUrl());
+        }
+      }
+
+      function updateBotButtonUI() {
+        const botTotal = guests.filter(g => g.isBot).length;
+        botCountEl.textContent = String(botTotal);
+        guestCountEl.textContent = String(guests.length);
+
+        if (botTotal > 0 || botsEnabled) {
+          toggleBotsBtn.textContent = "🤖 Боттарды алып тастау";
+          toggleBotsBtn.className = "px-3 py-1.5 rounded-lg font-semibold bg-rose-900/85 hover:bg-rose-800 border border-amber-400/50 text-amber-100 cursor-pointer";
+        } else {
+          toggleBotsBtn.textContent = "🤖 Боттарды қосу";
+          toggleBotsBtn.className = "px-3 py-1.5 rounded-lg font-semibold bg-blue-900/85 hover:bg-blue-800 border border-amber-400/50 text-amber-100 cursor-pointer";
+        }
+      }
+
+      function renderAvatar(guest, sizeClass) {
+        if (guest.photo) {
+          return `<img src="${guest.photo}" alt="${escapeHtml(guest.name)}" class="${sizeClass} rounded-full object-cover border-2 border-amber-400 shrink-0" />`;
+        }
+        return `<div class="${sizeClass} rounded-full border-2 border-amber-400 bg-slate-900 flex items-center justify-center text-xl shrink-0">${escapeHtml(guest.avatar || "🤵")}</div>`;
+      }
+
+      function renderLobby() {
+        updateBotButtonUI();
+        if (guests.length === 0) {
+          guestsGrid.innerHTML = "";
+          emptyState.classList.remove("hidden");
+          return;
+        }
+        emptyState.classList.add("hidden");
+        guestsGrid.innerHTML = guests.map(g => `
+          <article class="guest-card rounded-2xl p-3.5 flex items-start gap-3 animate-pop">
+            ${renderAvatar(g, "w-14 h-14")}
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <h3 class="font-extrabold text-amber-100 text-sm sm:text-base truncate">${escapeHtml(g.name)}</h3>
+                ${g.isBot ? `<span class="px-1.5 py-0.5 text-[10px] font-bold rounded bg-sky-500/20 text-sky-200 border border-sky-400/40">БОТ</span>` : ""}
+              </div>
+              <p class="text-xs sm:text-sm text-amber-50/90 mt-1 leading-snug break-words">
+                «${highlightHost(g.proverb, hostName)}»
+              </p>
+            </div>
+          </article>
+        `).join("");
+      }
+
+      function getRankedGuests() {
+        return [...guests].sort((a, b) => {
+          const scoreA = (a.votes || 0) + (a.isBot ? 0 : 25) + Math.min(20, (a.proverb || "").length * 0.3);
+          const scoreB = (b.votes || 0) + (b.isBot ? 0 : 25) + Math.min(20, (b.proverb || "").length * 0.3);
+          return scoreB - scoreA;
+        });
+      }
+
+      function renderTop3() {
+        const ranked = getRankedGuests();
+        const top3 = ranked.slice(0, 3);
+        const rest = ranked.slice(3);
+
+        const order = [
+          { item: top3[1], place: 2, label: "2-ОРЫН", ring: "border-slate-300", height: "md:min-h-[260px]", badge: "🥈" },
+          { item: top3[0], place: 1, label: "1-ОРЫН", ring: "border-amber-300", height: "md:min-h-[320px] md:-translate-y-3", badge: "👑" },
+          { item: top3[2], place: 3, label: "3-ОРЫН", ring: "border-amber-600", height: "md:min-h-[240px]", badge: "🥉" }
+        ];
+
+        podiumContainer.innerHTML = order.map(({ item, label, ring, height, badge }) => {
+          if (!item) {
+            return `<div class="gold-panel rounded-3xl p-5 text-center ${height} flex flex-col items-center justify-center opacity-60">
+              <div class="text-3xl mb-2">${badge}</div>
+              <div class="font-bold text-amber-200">${label}</div>
+              <div class="text-xs text-amber-100/70 mt-1">Қатысушы күтілуде</div>
+            </div>`;
+          }
+          return `
+            <div class="gold-panel rounded-3xl p-5 text-center ${height} border-2 ${ring} flex flex-col items-center justify-between gap-3">
+              <div class="px-3.5 py-1 rounded-full bg-amber-500/20 border border-amber-300/60 text-amber-200 font-black text-xs tracking-widest">
+                ${badge} ${label}
+              </div>
+              ${renderAvatar(item, "w-20 h-20")}
+              <div>
+                <div class="font-black text-lg text-amber-100">${escapeHtml(item.name)}</div>
+                <p class="text-sm text-amber-50/95 mt-1.5 leading-snug">
+                  «${highlightHost(item.proverb, hostName)}»
+                </p>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        otherGuestsStrip.innerHTML = rest.length
+          ? rest.map(g => `
+              <div class="guest-card rounded-xl px-3 py-2 flex items-center gap-2 shrink-0 max-w-[260px]">
+                ${renderAvatar(g, "w-9 h-9")}
+                <div class="min-w-0">
+                  <div class="text-xs font-bold text-amber-200 truncate">${escapeHtml(g.name)}</div>
+                  <div class="text-[11px] text-amber-100/80 truncate">«${highlightHost(g.proverb, hostName)}»</div>
+                </div>
+              </div>
+            `).join("")
+          : `<div class="text-xs text-amber-200/70">Басқа қатысушылар жоқ</div>`;
+      }
+
+      function showView(viewName) {
+        if (viewName === "top3") {
+          lobbyView.classList.add("hidden");
+          top3View.classList.remove("hidden");
+          renderTop3();
+        } else {
+          top3View.classList.add("hidden");
+          lobbyView.classList.remove("hidden");
+          renderLobby();
+        }
+      }
+
+      // Confetti burst
+      const confettiCanvas = document.getElementById("confettiCanvas");
+      const confettiCtx = confettiCanvas.getContext("2d");
+      let particles = [];
+      let confettiAnimId = null;
+
+      function launchConfetti() {
+        confettiCanvas.width = window.innerWidth;
+        confettiCanvas.height = window.innerHeight;
+        const colors = ["#fde047", "#f59e0b", "#34d399", "#38bdf8", "#fb7185", "#ffffff"];
+        particles = Array.from({ length: 130 }, () => ({
+          x: Math.random() * confettiCanvas.width,
+          y: -20 - Math.random() * confettiCanvas.height * 0.5,
+          w: 6 + Math.random() * 8,
+          h: 4 + Math.random() * 6,
+          vy: 2.5 + Math.random() * 4,
+          vx: (Math.random() - 0.5) * 3,
+          rot: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.2,
+          color: colors[Math.floor(Math.random() * colors.length)]
+        }));
+
+        if (confettiAnimId) cancelAnimationFrame(confettiAnimId);
+        let frames = 0;
+        function step() {
+          frames++;
+          confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+          for (const p of particles) {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.rot += p.vRot;
+            confettiCtx.save();
+            confettiCtx.translate(p.x, p.y);
+            confettiCtx.rotate(p.rot);
+            confettiCtx.fillStyle = p.color;
+            confettiCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+            confettiCtx.restore();
+          }
+          if (frames < 240) {
+            confettiAnimId = requestAnimationFrame(step);
+          } else {
+            confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+          }
+        }
+        step();
+      }
+
+      // Timer controls
+      function startTimer() {
+        if (timeLeft <= 0) {
+          timeLeft = defaultDuration;
+        }
+        isFinished = false;
+        isRunning = true;
+        showView("lobby");
+        clearInterval(timerInterval);
+        timerInterval = setInterval(() => {
+          timeLeft -= 1;
+          updateTimerUI();
+          if (timeLeft <= 0) {
+            timeLeft = 0;
+            clearInterval(timerInterval);
+            timerInterval = null;
+            isRunning = false;
+            isFinished = true;
+            updateTimerUI();
+            updateStatusUI();
+            showView("top3");
+            launchConfetti();
+            saveState();
+            showToast("🏆 Уақыт бітті! ТОП-3 мақал ашылды!");
+          }
+        }, 1000);
+        updateTimerUI();
+        updateStatusUI();
+        saveState();
+        showToast("▶ Таймер басталды!");
+      }
+
+      function pauseTimer() {
+        if (!isRunning) {
+          showToast("⏸ Таймер қазір паузада");
+          return;
+        }
+        clearInterval(timerInterval);
+        timerInterval = null;
+        isRunning = false;
+        updateTimerUI();
+        updateStatusUI();
+        saveState();
+        showToast("⏸ Таймер тоқтатылды");
+      }
+
+      function resetGame() {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        isRunning = false;
+        isFinished = false;
+        const parsedDur = parseInt(timerDurationInput.value, 10);
+        defaultDuration = Number.isFinite(parsedDur) && parsedDur >= 5 ? parsedDur : 45;
+        timeLeft = defaultDuration;
+        confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+        showView("lobby");
+        updateTimerUI();
+        updateStatusUI();
+        saveState();
+        showToast("↺ Қайта басталды");
+      }
+      // Real inline Reed-Solomon QR Code generator (Byte mode, ECL 'M', Versions 1-6)
+      const RealQR = (function () {
+        const EXP = new Uint8Array(256);
+        const LOG = new Uint8Array(256);
+        let x = 1;
+        for (let i = 0; i < 255; i++) {
+          EXP[i] = x;
+          LOG[x] = i;
+          x <<= 1;
+          if (x & 0x100) x ^= 0x11d;
+        }
+        for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
+
+        function gfMul(a, b) {
+          return a === 0 || b === 0 ? 0 : EXP[LOG[a] + LOG[b]];
+        }
+
+        function rsGeneratorPoly(ecLen) {
+          let poly = [1];
+          for (let i = 0; i < ecLen; i++) {
+            const next = new Array(poly.length + 1).fill(0);
+            for (let j = 0; j < poly.length; j++) {
+              next[j] ^= poly[j];
+              next[j + 1] ^= gfMul(poly[j], EXP[i]);
+            }
+            poly = next;
+          }
+          return poly;
+        }
+
+        function rsEncode(data, ecLen) {
+          const gen = rsGeneratorPoly(ecLen);
+          const msg = data.concat(new Array(ecLen).fill(0));
+          for (let i = 0; i < data.length; i++) {
+            const factor = msg[i];
+            if (factor === 0) continue;
+            for (let j = 0; j < gen.length; j++) {
+              msg[i + j] ^= gfMul(gen[j], factor);
+            }
+          }
+          return msg.slice(data.length);
+        }
+
+        // [version, totalDataCodewords, ecCodewordsPerBlock, numBlocks, alignCenters]
+        const SPECS = {
+          1: { totalData: 16, ecPerBlock: 10, blocks: 1, align: [] },
+          2: { totalData: 28, ecPerBlock: 16, blocks: 1, align: [6, 18] },
+          3: { totalData: 44, ecPerBlock: 26, blocks: 1, align: [6, 22] },
+          4: { totalData: 64, ecPerBlock: 18, blocks: 2, align: [6, 26] },
+          5: { totalData: 86, ecPerBlock: 24, blocks: 2, align: [6, 30] },
+          6: { totalData: 108, ecPerBlock: 16, blocks: 4, align: [6, 34] }
+        };
+
+        function toUtf8Bytes(str) {
+          try {
+            return Array.from(new TextEncoder().encode(str));
+          } catch (_e) {
+            const out = [];
+            for (let i = 0; i < str.length; i++) {
+              const c = str.charCodeAt(i);
+              if (c < 128) out.push(c);
+              else if (c < 2048) out.push(192 | (c >> 6), 128 | (c & 63));
+              else out.push(224 | (c >> 12), 128 | ((c >> 6) & 63), 128 | (c & 63));
+            }
+            return out;
+          }
+        }
+
+        function chooseVersion(byteLen) {
+          for (let v = 1; v <= 6; v++) {
+            const cap = SPECS[v].totalData - 2;
+            if (byteLen <= cap) return v;
+          }
+          return 6;
+        }
+
+        function buildCodewords(bytes, version) {
+          const spec = SPECS[version];
+          const trimmed = bytes.slice(0, spec.totalData - 2);
+          const bits = [];
+          const pushBits = (val, len) => {
+            for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1);
+          };
+          // Mode indicator: byte (0100)
+          pushBits(0b0100, 4);
+          pushBits(trimmed.length, 8);
+          for (const b of trimmed) pushBits(b, 8);
+
+          const targetBits = spec.totalData * 8;
+          const termLen = Math.min(4, targetBits - bits.length);
+          if (termLen > 0) pushBits(0, termLen);
+          while (bits.length % 8 !== 0) bits.push(0);
+
+          const codewords = [];
+          for (let i = 0; i < bits.length; i += 8) {
+            let cw = 0;
+            for (let j = 0; j < 8; j++) cw = (cw << 1) | bits[i + j];
+            codewords.push(cw);
+          }
+          const pads = [0xec, 0x11];
+          let p = 0;
+          while (codewords.length < spec.totalData) {
+            codewords.push(pads[p++ % 2]);
+          }
+
+          const blockLen = Math.floor(spec.totalData / spec.blocks);
+          const extra = spec.totalData % spec.blocks;
+          const dataBlocks = [];
+          const ecBlocks = [];
+          let offset = 0;
+          for (let b = 0; b < spec.blocks; b++) {
+            const len = blockLen + (b >= spec.blocks - extra ? 1 : 0);
+            const blk = codewords.slice(offset, offset + len);
+            offset += len;
+            dataBlocks.push(blk);
+            ecBlocks.push(rsEncode(blk, spec.ecPerBlock));
+          }
+
+          const interleaved = [];
+          const maxDataLen = Math.max(...dataBlocks.map(d => d.length));
+          for (let i = 0; i < maxDataLen; i++) {
+            for (const blk of dataBlocks) if (i < blk.length) interleaved.push(blk[i]);
+          }
+          for (let i = 0; i < spec.ecPerBlock; i++) {
+            for (const blk of ecBlocks) interleaved.push(blk[i]);
+          }
+
+          const remBits = version === 2 || version === 3 || version === 4 || version === 5 || version === 6 ? 7 : 0;
+          const stream = [];
+          for (const cw of interleaved) {
+            for (let i = 7; i >= 0; i--) stream.push((cw >> i) & 1);
+          }
+          for (let i = 0; i < remBits; i++) stream.push(0);
+          return stream;
+        }
+
+        function createMatrix(text) {
+          const bytes = toUtf8Bytes(String(text || ROOM_CODE));
+          const version = chooseVersion(bytes.length);
+          const size = version * 4 + 17;
+          const spec = SPECS[version];
+
+          const grid = Array.from({ length: size }, () => Array(size).fill(null));
+          const isFunc = Array.from({ length: size }, () => Array(size).fill(false));
+
+          const setFunc = (r, c, val) => {
+            if (r >= 0 && r < size && c >= 0 && c < size) {
+              grid[r][c] = val ? 1 : 0;
+              isFunc[r][c] = true;
+            }
+          };
+
+          const drawFinder = (r0, c0) => {
+            for (let r = -1; r <= 7; r++) {
+              for (let c = -1; c <= 7; c++) {
+                const rr = r0 + r;
+                const cc = c0 + c;
+                if (rr < 0 || rr >= size || cc < 0 || cc >= size) continue;
+                const inBox = r >= 0 && r <= 6 && c >= 0 && c <= 6;
+                const border = r === 0 || r === 6 || c === 0 || c === 6;
+                const core = r >= 2 && r <= 4 && c >= 2 && c <= 4;
+                setFunc(rr, cc, inBox && (border || core));
+              }
+            }
+          };
+
+          drawFinder(0, 0);
+          drawFinder(0, size - 7);
+          drawFinder(size - 7, 0);
+
+          for (let i = 8; i < size - 8; i++) {
+            const bit = i % 2 === 0;
+            setFunc(6, i, bit);
+            setFunc(i, 6, bit);
+          }
+
+          if (spec.align.length > 0) {
+            for (const r of spec.align) {
+              for (const c of spec.align) {
+                if (isFunc[r][c]) continue;
+                for (let dr = -2; dr <= 2; dr++) {
+                  for (let dc = -2; dc <= 2; dc++) {
+                    const val = Math.max(Math.abs(dr), Math.abs(dc)) !== 1;
+                    setFunc(r + dr, c + dc, val);
+                  }
+                }
+              }
+            }
+          }
+
+          setFunc(size - 8, 8, true);
+
+          // Reserve format info cells
+          for (let i = 0; i < 9; i++) {
+            if (i !== 6) {
+              isFunc[8][i] = true;
+              isFunc[i][8] = true;
+            }
+          }
+          for (let i = 0; i < 8; i++) {
+            isFunc[8][size - 1 - i] = true;
+            isFunc[size - 1 - i][8] = true;
+          }
+
+          const stream = buildCodewords(bytes, version);
+          let bitIdx = 0;
+          let dir = -1;
+          for (let col = size - 1; col > 0; col -= 2) {
+            if (col === 6) col = 5;
+            for (let count = 0; count < size; count++) {
+              const row = dir === -1 ? size - 1 - count : count;
+              for (let dx = 0; dx < 2; dx++) {
+                const c = col - dx;
+                if (isFunc[row][c]) continue;
+                const dataBit = bitIdx < stream.length ? stream[bitIdx++] : 0;
+                const mask = (row + c) % 2 === 0;
+                grid[row][c] = (dataBit ^ (mask ? 1 : 0)) ? 1 : 0;
+              }
+            }
+            dir = -dir;
+          }
+
+          // Format bits for ECL 'M' (00) + mask 0 (000) -> BCH(15,5)
+          const formatBits = [1, 0, 1, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0];
+          const setFmt = (idx, bit) => {
+            const v = bit ? 1 : 0;
+            if (idx < 6) grid[8][idx] = v;
+            else if (idx === 6) grid[8][7] = v;
+            else if (idx === 7) grid[8][8] = v;
+            else if (idx === 8) grid[7][8] = v;
+            else grid[14 - idx][8] = v;
+
+            if (idx < 8) grid[size - 1 - idx][8] = v;
+            else grid[8][size - 15 + idx] = v;
+          };
+          for (let i = 0; i < 15; i++) setFmt(i, formatBits[i]);
+
+          return { size, grid };
+        }
+
+        return { createMatrix };
+      })();
+
+      function getJoinUrl() {
+        const rawCustom = (customJoinBaseUrl || (joinUrlInput ? joinUrlInput.value : "") || "").trim();
+        if (rawCustom) {
+          const sep = rawCustom.includes("?") ? "&" : "?";
+          return `${rawCustom}${sep}room=${encodeURIComponent(ROOM_CODE)}&join=1`;
+        }
+        try {
+          const base = window.location.href.split("#")[0].split("?")[0];
+          if (base.startsWith("http")) {
+            return `${base}?room=${encodeURIComponent(ROOM_CODE)}&join=1`;
+          }
+        } catch (_e) {}
+        return `https://tamada.live/join?room=${encodeURIComponent(ROOM_CODE)}`;
+      }
+
+      function isFullscreenActive() {
+        return Boolean(
+          document.fullscreenElement ||
+          document.webkitFullscreenElement ||
+          document.body.classList.contains("fake-fullscreen")
+        );
+      }
+
+      function updateFullscreenLabel() {
+        if (!fsText) return;
+        fsText.textContent = isFullscreenActive() ? "ШЫҒУ (ESC)" : "НА ВЕСЬ ЭКРАН";
+      }
+
+      function toggleFullscreen() {
+        const target = document.documentElement;
+        const req =
+          target.requestFullscreen ||
+          target.webkitRequestFullscreen ||
+          target.mozRequestFullScreen ||
+          target.msRequestFullscreen;
+        const exit =
+          document.exitFullscreen ||
+          document.webkitExitFullscreen ||
+          document.mozCancelFullScreen ||
+          document.msExitFullscreen;
+
+        const hasNativeFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+        if (hasNativeFs && typeof exit === "function") {
+          Promise.resolve(exit.call(document)).catch(() => {
+            document.body.classList.remove("fake-fullscreen");
+            updateFullscreenLabel();
+          });
+          return;
+        }
+
+        if (document.body.classList.contains("fake-fullscreen")) {
+          document.body.classList.remove("fake-fullscreen");
+          updateFullscreenLabel();
+          showToast("Экран қалыпты режимге оралды");
+          return;
+        }
+
+        if (typeof req === "function") {
+          Promise.resolve(req.call(target)).then(updateFullscreenLabel).catch(() => {
+            document.body.classList.add("fake-fullscreen");
+            updateFullscreenLabel();
+            showToast("Толық экран (iframe режимі) қосылды");
+          });
+        } else {
+          document.body.classList.add("fake-fullscreen");
+          updateFullscreenLabel();
+          showToast("Толық экран (iframe режимі) қосылды");
+        }
+      }
+
+      function drawQrMatrix(canvas, text) {
+        if (!canvas) return;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) return;
+
+        try {
+          const { size, grid } = RealQR.createMatrix(text);
+          const quiet = 4;
+          const total = size + quiet * 2;
+          const parentW = canvas.parentElement ? canvas.parentElement.clientWidth - 8 : 420;
+          const targetPx = Math.max(240, Math.min(parentW, 520));
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          const cell = Math.max(4, Math.floor((targetPx * dpr) / total));
+          const pxSize = cell * total;
+
+          if (canvas.width !== pxSize || canvas.height !== pxSize) {
+            canvas.width = pxSize;
+            canvas.height = pxSize;
+          }
+
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(0, 0, pxSize, pxSize);
+
+          ctx.fillStyle = "#091526";
+          for (let r = 0; r < size; r++) {
+            for (let c = 0; c < size; c++) {
+              if (grid[r][c] === 1) {
+                ctx.fillRect((quiet + c) * cell, (quiet + r) * cell, cell, cell);
+              }
+            }
+          }
+        } catch (_e) {
+          // Safe fallback if canvas context fails
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+
+      function openQrModal() {
+        const url = getJoinUrl();
+        if (qrRoomCode) qrRoomCode.textContent = ROOM_CODE;
+        qrModal.classList.remove("hidden");
+        requestAnimationFrame(() => drawQrMatrix(qrCanvas, url));
+      }
+
+      function closeQrModal() {
+        qrModal.classList.add("hidden");
+      }
+
+      window.addEventListener("resize", () => {
+        if (showLobbyQrBadge) drawQrMatrix(lobbyQrCanvas, getJoinUrl());
+        if (!qrModal.classList.contains("hidden")) drawQrMatrix(qrCanvas, getJoinUrl());
+      });
+
+      // Wire all buttons cleanly
+      document.getElementById("startBtn").addEventListener("click", startTimer);
+      document.getElementById("pauseBtn").addEventListener("click", pauseTimer);
+      document.getElementById("resetBtn").addEventListener("click", resetGame);
+      document.getElementById("showTop3Btn").addEventListener("click", () => {
+        isFinished = true;
+        clearInterval(timerInterval);
+        timerInterval = null;
+        isRunning = false;
+        updateStatusUI();
+        showView("top3");
+        launchConfetti();
+        saveState();
+        showToast("🏆 ТОП-3 подиумы шығарылды!");
+      });
+      document.getElementById("backToLobbyBtn").addEventListener("click", () => showView("lobby"));
+
+      toggleBotsBtn.addEventListener("click", () => {
+        const hasBots = guests.some(g => g.isBot);
+        if (hasBots) {
+          guests = guests.filter(g => !g.isBot);
+          botsEnabled = false;
+          showToast("🤖 Боттар алып тасталды");
+        } else {
+          const realGuests = guests.filter(g => !g.isBot);
+          guests = [...buildBots(hostName), ...realGuests];
+          botsEnabled = true;
+          showToast("🤖 Боттар қосылды");
+        }
+        saveState();
+        renderLobby();
+        if (!top3View.classList.contains("hidden")) renderTop3();
+      });
+
+      document.getElementById("openQrModalBtn").addEventListener("click", openQrModal);
+      document.getElementById("headerQrBtn").addEventListener("click", openQrModal);
+      document.getElementById("expandQrFromSlotBtn").addEventListener("click", openQrModal);
+      document.getElementById("closeQrModalBtn").addEventListener("click", closeQrModal);
+      qrModal.addEventListener("click", e => {
+        if (e.target === qrModal) closeQrModal();
+      });
+      qrModalCard.addEventListener("click", e => e.stopPropagation());
+
+      document.getElementById("toggleLobbyQrBtn").addEventListener("click", () => {
+        showLobbyQrBadge = !showLobbyQrBadge;
+        updateStatusUI();
+        saveState();
+        showToast(showLobbyQrBadge ? "Бөлме белгісі көрінеді" : "Бөлме белгісі жасырылды");
+      });
+
+      document.getElementById("fullscreenBtn").addEventListener("click", toggleFullscreen);
+      document.getElementById("panelFullscreenBtn").addEventListener("click", toggleFullscreen);
+      document.addEventListener("fullscreenchange", updateFullscreenLabel);
+      document.addEventListener("webkitfullscreenchange", updateFullscreenLabel);
+
+      try {
+        customJoinBaseUrl = localStorage.getItem(JOIN_URL_STORAGE_KEY) || "";
+      } catch (_e) {}
+      if (joinUrlInput) {
+        joinUrlInput.value = customJoinBaseUrl || getJoinUrl().split("?")[0];
+        joinUrlInput.addEventListener("input", () => {
+          customJoinBaseUrl = joinUrlInput.value.trim();
+          try {
+            localStorage.setItem(JOIN_URL_STORAGE_KEY, customJoinBaseUrl);
+          } catch (_e) {}
+          const url = getJoinUrl();
+          if (showLobbyQrBadge) drawQrMatrix(lobbyQrCanvas, url);
+          if (!qrModal.classList.contains("hidden")) drawQrMatrix(qrCanvas, url);
+        });
+      }
+
+      if (copyJoinUrlBtn) {
+        copyJoinUrlBtn.addEventListener("click", () => {
+          const url = getJoinUrl();
+          try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(url).catch(() => {});
+            }
+          } catch (_e) {}
+          if (joinUrlInput) {
+            joinUrlInput.value = url;
+            joinUrlInput.select();
+            try {
+              document.execCommand("copy");
+            } catch (_e) {}
+          }
+          showToast("📋 Қосылу сілтемесі көшірілді!");
+        });
+      }
+
+      document.getElementById("hideHostPanelBtn").addEventListener("click", () => {
+        hostPanel.classList.add("hidden");
+        showHostPanelFab.classList.remove("hidden");
+      });
+      showHostPanelFab.addEventListener("click", () => {
+        hostPanel.classList.remove("hidden");
+        showHostPanelFab.classList.add("hidden");
+      });
+
+      hostNameInput.addEventListener("input", e => {
+        hostName = (e.target.value || "Айдар").trim() || "Айдар";
+        updateStatusUI();
+        saveState();
+        renderLobby();
+        if (!top3View.classList.contains("hidden")) renderTop3();
+      });
+
+      timerDurationInput.addEventListener("change", e => {
+        const val = parseInt(e.target.value, 10);
+        if (Number.isFinite(val) && val >= 5) {
+          defaultDuration = val;
+          if (!isRunning && !isFinished) {
+            timeLeft = defaultDuration;
+            updateTimerUI();
+          }
+          saveState();
+        }
+      });
+
+      // Guest form modal
+      const photoPreview = document.getElementById("photoPreview");
+      const guestPhotoInput = document.getElementById("guestPhotoInput");
+      const guestProverbInput = document.getElementById("guestProverbInput");
+
+      document.getElementById("openGuestModalBtn").addEventListener("click", () => {
+        modalHostName.textContent = hostName;
+        guestModal.classList.remove("hidden");
+      });
+      document.getElementById("closeGuestModalBtn").addEventListener("click", () => guestModal.classList.add("hidden"));
+      guestModal.addEventListener("click", e => {
+        if (e.target === guestModal) guestModal.classList.add("hidden");
+      });
+
+      document.querySelectorAll(".avatar-preset").forEach(btn => {
+        btn.addEventListener("click", () => {
+          selectedAvatar = btn.dataset.avatar || "🤵";
+          uploadedPhotoDataUrl = "";
+          photoPreview.innerHTML = escapeHtml(selectedAvatar);
+        });
+      });
+
+      guestPhotoInput.addEventListener("change", e => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          if (typeof reader.result === "string") {
+            uploadedPhotoDataUrl = reader.result;
+            photoPreview.innerHTML = `<img src="${uploadedPhotoDataUrl}" alt="preview" class="w-full h-full object-cover" />`;
+          }
+        };
+        reader.readAsDataURL(file);
+      });
+
+      document.querySelectorAll(".pos-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          selectedPos = btn.dataset.pos || "start";
+          document.querySelectorAll(".pos-btn").forEach(b => {
+            b.className = "pos-btn px-2 py-2 rounded-xl text-xs font-bold border border-amber-500/40 bg-slate-900/60 text-amber-200/80 cursor-pointer";
+          });
+          btn.className = "pos-btn px-2 py-2 rounded-xl text-xs font-bold border border-amber-400 bg-amber-500/25 text-amber-100 cursor-pointer";
+        });
+      });
+
+      document.getElementById("insertHostBtn").addEventListener("click", () => {
+        const cur = guestProverbInput.value.trim();
+        if (!cur) {
+          guestProverbInput.value = selectedPos === "start" ? `${hostName} келсе — ` : `— ${hostName} —`;
+        } else if (selectedPos === "start") {
+          guestProverbInput.value = `${hostName} ${cur}`;
+        } else if (selectedPos === "end") {
+          guestProverbInput.value = `${cur} ${hostName}`;
+        } else {
+          guestProverbInput.value = `${cur} — ${hostName} —`;
+        }
+        guestProverbInput.focus();
+      });
+
+      guestForm.addEventListener("submit", e => {
+        e.preventDefault();
+        const name = document.getElementById("guestNameInput").value.trim();
+        const proverb = guestProverbInput.value.trim();
+        if (!name || !proverb) return;
+
+        guests.unshift({
+          id: "guest-" + Date.now(),
+          name,
+          avatar: selectedAvatar,
+          photo: uploadedPhotoDataUrl,
+          isBot: false,
+          votes: 80 + Math.floor(Math.random() * 25),
+          proverb
+        });
+
+        saveState();
+        renderLobby();
+        guestForm.reset();
+        uploadedPhotoDataUrl = "";
+        photoPreview.innerHTML = escapeHtml(selectedAvatar);
+        guestModal.classList.add("hidden");
+        showToast(`✅ ${name} мақалы экранға қосылды!`);
+      });
+
+      // Init
+      loadState();
+      updateTimerUI();
+      updateStatusUI();
+      updateFullscreenLabel();
+      if (isFinished) {
+        showView("top3");
+      } else {
+        showView("lobby");
+      }
+    })();
+  </script>
+</body>
+</html>
